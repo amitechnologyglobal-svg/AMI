@@ -4,13 +4,26 @@ import { ProductCard } from "@/components/product-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Product } from "@shared/schema";
 import { useState, useEffect, useCallback } from "react";
-
-const categories = ["All", "Eau de Parfum", "Parfum", "Eau de Toilette"];
-const genders = ["All", "Women", "Men", "Unisex"];
+import { useI18n } from "@/lib/i18n";
 
 export default function Collection() {
+  const { t } = useI18n();
   const [category, setCategory] = useState("");
   const [gender, setGender] = useState("");
+
+  const categories = [
+    { value: "", label: t("collection", "all") },
+    { value: "Eau de Parfum", label: t("categories", "edp") },
+    { value: "Parfum", label: t("categories", "parfum") },
+    { value: "Eau de Toilette", label: t("categories", "edt") },
+  ];
+
+  const genders = [
+    { value: "", label: t("collection", "all") },
+    { value: "women", label: t("collection", "women") },
+    { value: "men", label: t("collection", "menFilter") },
+    { value: "unisex", label: t("collection", "unisex") },
+  ];
 
   useEffect(() => {
     function readParams() {
@@ -43,18 +56,21 @@ export default function Collection() {
     queryKey: [`/api/products${queryString}`],
   });
 
-  function handleFilter(type: "category" | "gender", value: string) {
-    const cleared = value === "All" ? "" : value;
-    if (type === "category") {
-      navigate(cleared, gender);
-    } else {
-      navigate(category, cleared.toLowerCase());
-    }
-  }
+  const categoryLabel = category === "Eau de Parfum"
+    ? t("categories", "edp")
+    : category === "Parfum"
+    ? t("categories", "parfum")
+    : category === "Eau de Toilette"
+    ? t("categories", "edt")
+    : "";
 
   const title = gender
-    ? `${gender.charAt(0).toUpperCase() + gender.slice(1)}'s Collection`
-    : category || "The Collection";
+    ? gender === "women"
+      ? t("collection", "womensCollection")
+      : gender === "men"
+      ? t("collection", "mensCollection")
+      : t("collection", "unisexCollection")
+    : categoryLabel || t("collection", "theCollection");
 
   return (
     <div className="min-h-screen pt-28 pb-20">
@@ -67,7 +83,7 @@ export default function Collection() {
         >
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="h-px w-12 bg-foreground/20" />
-            <span className="text-[10px] tracking-[0.4em] uppercase text-muted-foreground">Explore</span>
+            <span className="text-[10px] tracking-[0.4em] uppercase text-muted-foreground">{t("collection", "explore")}</span>
             <div className="h-px w-12 bg-foreground/20" />
           </div>
           <h1 className="font-display text-5xl md:text-6xl lg:text-7xl" data-testid="text-collection-title">
@@ -84,20 +100,19 @@ export default function Collection() {
           <div className="flex flex-col items-center gap-6">
             <div className="flex justify-center gap-8 flex-wrap" data-testid="filter-gender">
               {genders.map((g) => {
-                const gVal = g === "All" ? "" : g.toLowerCase();
-                const isActive = gender === gVal;
+                const isActive = gender === g.value;
                 return (
                   <button
-                    key={g}
-                    onClick={() => handleFilter("gender", g)}
+                    key={g.value}
+                    onClick={() => navigate(category, g.value)}
                     className={`text-sm tracking-wider transition-all duration-300 pb-1 ${
                       isActive
                         ? "text-foreground border-b border-foreground"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
-                    data-testid={`filter-gender-${g.toLowerCase()}`}
+                    data-testid={`filter-gender-${g.value || "all"}`}
                   >
-                    {g}
+                    {g.label}
                   </button>
                 );
               })}
@@ -107,19 +122,19 @@ export default function Collection() {
 
             <div className="flex justify-center gap-8 flex-wrap" data-testid="filter-categories">
               {categories.map((cat) => {
-                const isActive = cat === "All" ? !category : category === cat;
+                const isActive = category === cat.value;
                 return (
                   <button
-                    key={cat}
-                    onClick={() => handleFilter("category", cat)}
+                    key={cat.value}
+                    onClick={() => navigate(cat.value, gender)}
                     className={`text-sm tracking-wider transition-all duration-300 pb-1 ${
                       isActive
                         ? "text-foreground border-b border-foreground"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
-                    data-testid={`filter-${cat.toLowerCase().replace(/ /g, '-')}`}
+                    data-testid={`filter-${cat.value.toLowerCase().replace(/ /g, '-') || "all"}`}
                   >
-                    {cat}
+                    {cat.label}
                   </button>
                 );
               })}
@@ -156,8 +171,8 @@ export default function Collection() {
             animate={{ opacity: 1 }}
             className="text-center py-32"
           >
-            <p className="font-display text-2xl text-muted-foreground mb-2">No fragrances found</p>
-            <p className="text-sm text-muted-foreground font-light">Try adjusting your filters</p>
+            <p className="font-display text-2xl text-muted-foreground mb-2">{t("collection", "noResults")}</p>
+            <p className="text-sm text-muted-foreground font-light">{t("collection", "tryFilters")}</p>
           </motion.div>
         )}
 
@@ -168,7 +183,7 @@ export default function Collection() {
             transition={{ delay: 0.5 }}
             className="text-center text-xs text-muted-foreground tracking-wider mt-16"
           >
-            Showing {products.length} fragrance{products.length !== 1 ? "s" : ""}
+            {t("collection", "showing")} {products.length} {products.length !== 1 ? t("collection", "fragrances") : t("collection", "fragrance")}
           </motion.p>
         )}
       </div>

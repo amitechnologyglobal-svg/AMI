@@ -1,6 +1,23 @@
 import { Link } from "wouter";
+import { useI18n } from "@/lib/i18n";
 
 export function Footer() {
+  const { t } = useI18n();
+
+  const shopLinks = [
+    { label: t("nav", "collection"), href: "/collection" },
+    { label: t("footer", "newArrivals"), href: "/collection" },
+    { label: t("footer", "bestSellers"), href: "/collection" },
+    { label: t("footer", "giftSets"), href: "/collection" },
+  ];
+
+  const aboutLinks = [
+    { label: t("footer", "ourStory"), href: "/about" },
+    { label: t("footer", "craftsmanship"), href: "/about" },
+    { label: t("footer", "sustainability"), href: "/about" },
+    { label: t("footer", "press"), href: "/about" },
+  ];
+
   return (
     <footer className="bg-foreground text-background" data-testid="footer">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
@@ -8,18 +25,18 @@ export function Footer() {
           <div className="md:col-span-1">
             <span className="font-display text-2xl tracking-luxe">LIORZA</span>
             <p className="mt-4 text-sm text-background/60 font-light leading-relaxed">
-              Crafting extraordinary fragrances for the discerning. Each scent tells a story of artistry and passion.
+              {t("footer", "tagline")}
             </p>
           </div>
 
           <div>
-            <h4 className="text-xs tracking-luxe uppercase mb-6">Shop</h4>
+            <h4 className="text-xs tracking-luxe uppercase mb-6">{t("footer", "shop")}</h4>
             <ul className="space-y-3">
-              {["Collection", "New Arrivals", "Best Sellers", "Gift Sets"].map(item => (
-                <li key={item}>
-                  <Link href="/collection">
-                    <span className="text-sm text-background/60 font-light cursor-pointer transition-colors" data-testid={`footer-link-${item.toLowerCase().replace(' ', '-')}`}>
-                      {item}
+              {shopLinks.map(item => (
+                <li key={item.label}>
+                  <Link href={item.href}>
+                    <span className="text-sm text-background/60 font-light cursor-pointer transition-colors" data-testid={`footer-link-${item.label.toLowerCase().replace(' ', '-')}`}>
+                      {item.label}
                     </span>
                   </Link>
                 </li>
@@ -28,13 +45,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs tracking-luxe uppercase mb-6">About</h4>
+            <h4 className="text-xs tracking-luxe uppercase mb-6">{t("nav", "about")}</h4>
             <ul className="space-y-3">
-              {["Our Story", "Craftsmanship", "Sustainability", "Press"].map(item => (
-                <li key={item}>
-                  <Link href="/about">
-                    <span className="text-sm text-background/60 font-light cursor-pointer transition-colors" data-testid={`footer-link-${item.toLowerCase().replace(' ', '-')}`}>
-                      {item}
+              {aboutLinks.map(item => (
+                <li key={item.label}>
+                  <Link href={item.href}>
+                    <span className="text-sm text-background/60 font-light cursor-pointer transition-colors" data-testid={`footer-link-${item.label.toLowerCase().replace(' ', '-')}`}>
+                      {item.label}
                     </span>
                   </Link>
                 </li>
@@ -43,7 +60,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-xs tracking-luxe uppercase mb-6">Contact</h4>
+            <h4 className="text-xs tracking-luxe uppercase mb-6">{t("footer", "contact")}</h4>
             <ul className="space-y-3">
               <li className="text-sm text-background/60 font-light">contact@liorza.com</li>
               <li className="text-sm text-background/60 font-light">+1 (800) LIORZA</li>
@@ -57,7 +74,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} LIORZA. All rights reserved.
           </p>
           <div className="flex gap-8">
-            {["Privacy Policy", "Terms of Service", "Shipping"].map(item => (
+            {[t("footer", "privacy"), t("footer", "terms"), t("footer", "shippingPolicy")].map(item => (
               <span key={item} className="text-xs text-background/40 font-light cursor-pointer">
                 {item}
               </span>

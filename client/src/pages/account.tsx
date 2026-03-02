@@ -5,6 +5,7 @@ import { useLocation, Link } from "wouter";
 import { Package, User } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Order } from "@shared/schema";
+import { useI18n } from "@/lib/i18n";
 
 const statusColors: Record<string, string> = {
   pending: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200",
@@ -16,6 +17,7 @@ const statusColors: Record<string, string> = {
 };
 
 export default function Account() {
+  const { t, lang } = useI18n();
   const { user, loading } = useAuth();
   const [, navigate] = useLocation();
 
@@ -31,13 +33,15 @@ export default function Account() {
     return null;
   }
 
+  const dateLocale = lang === "fr" ? "fr-FR" : lang === "ar" ? "ar-SA" : "en-US";
+
   return (
     <div className="min-h-screen pt-28 pb-20">
       <div className="max-w-5xl mx-auto px-6 lg:px-12">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-16">
-          <p className="text-xs tracking-luxe text-muted-foreground uppercase mb-4">My Account</p>
+          <p className="text-xs tracking-luxe text-muted-foreground uppercase mb-4">{t("account", "title")}</p>
           <h1 className="font-display text-5xl" data-testid="text-account-title">
-            Welcome, {user.fullName.split(" ")[0]}
+            {user.fullName.split(" ")[0]}
           </h1>
         </motion.div>
 
@@ -45,15 +49,15 @@ export default function Account() {
           <div>
             <div className="flex items-center gap-3 mb-6">
               <User className="w-5 h-5 text-muted-foreground" />
-              <h3 className="font-display text-lg">Profile</h3>
+              <h3 className="font-display text-lg">{t("account", "profile")}</h3>
             </div>
             <div className="space-y-3 text-sm">
               <div>
-                <p className="text-muted-foreground font-light text-xs uppercase tracking-wider">Name</p>
+                <p className="text-muted-foreground font-light text-xs uppercase tracking-wider">{t("account", "name")}</p>
                 <p data-testid="text-profile-name">{user.fullName}</p>
               </div>
               <div>
-                <p className="text-muted-foreground font-light text-xs uppercase tracking-wider">Email</p>
+                <p className="text-muted-foreground font-light text-xs uppercase tracking-wider">{t("account", "email")}</p>
                 <p data-testid="text-profile-email">{user.email}</p>
               </div>
             </div>
@@ -62,16 +66,16 @@ export default function Account() {
           <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-6">
               <Package className="w-5 h-5 text-muted-foreground" />
-              <h3 className="font-display text-lg">Order History</h3>
+              <h3 className="font-display text-lg">{t("account", "orderHistory")}</h3>
             </div>
 
             {!orders || orders.length === 0 ? (
               <div className="text-center py-12 bg-muted/20">
                 <Package className="w-10 h-10 mx-auto text-muted-foreground/30 mb-4" />
-                <p className="text-muted-foreground font-light">No orders yet</p>
+                <p className="text-muted-foreground font-light">{t("account", "noOrders")}</p>
                 <Link href="/collection">
                   <span className="text-sm underline underline-offset-4 cursor-pointer mt-2 inline-block" data-testid="link-start-shopping">
-                    Start shopping
+                    {t("cart", "startShopping")}
                   </span>
                 </Link>
               </div>
@@ -84,9 +88,9 @@ export default function Account() {
                     data-testid={`order-${order.id}`}
                   >
                     <div>
-                      <p className="text-sm font-medium">Order #{order.id}</p>
+                      <p className="text-sm font-medium">{t("account", "order")} #{order.id}</p>
                       <p className="text-xs text-muted-foreground font-light mt-1">
-                        {new Date(order.createdAt!).toLocaleDateString("en-US", {
+                        {new Date(order.createdAt!).toLocaleDateString(dateLocale, {
                           year: "numeric",
                           month: "long",
                           day: "numeric",

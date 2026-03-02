@@ -6,8 +6,10 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation, Link } from "wouter";
 import { useState } from "react";
+import { useI18n } from "@/lib/i18n";
 
 export default function Register() {
+  const { t } = useI18n();
   const { register } = useAuth();
   const { toast } = useToast();
   const [, navigate] = useLocation();
@@ -17,7 +19,7 @@ export default function Register() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (form.password.length < 6) {
-      toast({ title: "Error", description: "Password must be at least 6 characters", variant: "destructive" });
+      toast({ title: t("common", "error"), description: t("common", "passwordMinLength"), variant: "destructive" });
       return;
     }
     setLoading(true);
@@ -25,7 +27,7 @@ export default function Register() {
       await register(form.fullName, form.email, form.password, form.phone || undefined);
       navigate("/");
     } catch (err: any) {
-      toast({ title: "Registration failed", description: err.message?.includes("400") ? "Email already in use" : err.message, variant: "destructive" });
+      toast({ title: t("auth", "registrationFailed"), description: err.message, variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -40,13 +42,13 @@ export default function Register() {
       >
         <div className="text-center mb-12">
           <span className="font-display text-2xl tracking-luxe">LIORZA</span>
-          <h1 className="font-display text-3xl mt-8 mb-2" data-testid="text-register-title">Create Account</h1>
-          <p className="text-sm text-muted-foreground font-light">Join the world of luxury</p>
+          <h1 className="font-display text-3xl mt-8 mb-2" data-testid="text-register-title">{t("auth", "createAccount")}</h1>
+          <p className="text-sm text-muted-foreground font-light">{t("auth", "joinLuxury")}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <Label className="text-xs tracking-wider uppercase text-muted-foreground">Full Name</Label>
+            <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("auth", "fullName")}</Label>
             <Input
               value={form.fullName}
               onChange={(e) => setForm({ ...form, fullName: e.target.value })}
@@ -56,7 +58,7 @@ export default function Register() {
             />
           </div>
           <div>
-            <Label className="text-xs tracking-wider uppercase text-muted-foreground">Email</Label>
+            <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("auth", "email")}</Label>
             <Input
               type="email"
               value={form.email}
@@ -67,7 +69,7 @@ export default function Register() {
             />
           </div>
           <div>
-            <Label className="text-xs tracking-wider uppercase text-muted-foreground">Password</Label>
+            <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("auth", "password")}</Label>
             <Input
               type="password"
               value={form.password}
@@ -79,7 +81,7 @@ export default function Register() {
             />
           </div>
           <div>
-            <Label className="text-xs tracking-wider uppercase text-muted-foreground">Phone (Optional)</Label>
+            <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("common", "phoneOptional")}</Label>
             <Input
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -93,15 +95,15 @@ export default function Register() {
             className="w-full rounded-none py-6 text-sm tracking-wider uppercase"
             data-testid="button-register"
           >
-            {loading ? "Creating Account..." : "Create Account"}
+            {loading ? t("auth", "creatingAccount") : t("auth", "createAccount")}
           </Button>
         </form>
 
         <p className="text-center text-sm text-muted-foreground font-light mt-8">
-          Already have an account?{" "}
+          {t("auth", "haveAccount")}{" "}
           <Link href="/login">
             <span className="text-foreground cursor-pointer underline underline-offset-4" data-testid="link-login">
-              Sign in
+              {t("auth", "loginNow")}
             </span>
           </Link>
         </p>

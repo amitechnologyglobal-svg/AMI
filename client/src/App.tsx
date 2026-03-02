@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { useAuth } from "@/hooks/use-auth";
+import { I18nProvider } from "@/lib/i18n";
 import { useEffect } from "react";
 import Home from "@/pages/home";
 import Collection from "@/pages/collection";
@@ -49,14 +50,16 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <AuthInit>
-          <Header />
-          <main>
-            <Router />
-          </main>
-          <Footer />
-          <Toaster />
-        </AuthInit>
+        <I18nProvider>
+          <AuthInit>
+            <Header />
+            <main>
+              <Router />
+            </main>
+            <Footer />
+            <Toaster />
+          </AuthInit>
+        </I18nProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

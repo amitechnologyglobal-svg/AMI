@@ -41,11 +41,16 @@ shared/
 
 ## Key Features
 - JWT auth with HTTP-only cookies
-- Product catalog with category filtering
+- Product catalog with category/gender filtering (Women/Men/Unisex)
 - Shopping cart with discount code support
 - Checkout with Cash on Delivery
 - Admin dashboard (products CRUD, orders, customers, discounts)
-- Responsive luxury design
+- Responsive luxury design with light/bright aesthetic
+- **Multilingual support (EN/FR/AR)** via `client/src/lib/i18n.tsx`
+  - Language switcher (globe icon) in header
+  - Arabic RTL layout support (sets `dir="rtl"` on `<html>`)
+  - Language persisted in localStorage key `liorza-lang`
+  - All user-facing text translated (nav, hero, collections, cart, checkout, auth, footer, about)
 
 ## Admin Access
 - Email: admin@liorza.com

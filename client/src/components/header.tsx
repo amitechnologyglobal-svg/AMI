@@ -1,16 +1,22 @@
 import { Link, useLocation } from "wouter";
-import { ShoppingBag, User, Menu, X, LogOut, LayoutDashboard } from "lucide-react";
+import { ShoppingBag, User, Menu, X, LogOut, LayoutDashboard, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { useQuery } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useI18n, type Lang } from "@/lib/i18n";
+
+const langLabels: Record<Lang, string> = { en: "EN", fr: "FR", ar: "عر" };
 
 export function Header() {
   const { user, logout } = useAuth();
   const [location] = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
+  const { t, lang, setLang } = useI18n();
 
   const { data: cartItems } = useQuery<any[]>({
     queryKey: ["/api/cart"],
@@ -23,8 +29,25 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (langRef.current && !langRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [langMenuOpen]);
+
   const cartCount = cartItems?.reduce((sum: number, item: any) => sum + item.quantity, 0) || 0;
-  const isHome = location === "/";
+
+  const navLinks = [
+    { href: "/collection?gender=women", label: t("nav", "women") },
+    { href: "/collection?gender=men", label: t("nav", "men") },
+    { href: "/collection", label: t("nav", "collection") },
+    { href: "/about", label: t("nav", "about") },
+  ];
 
   return (
     <header
@@ -39,19 +62,14 @@ export function Header() {
         <div className="flex items-center justify-between h-20">
           <Link href="/" data-testid="link-home">
             <span
-              className={`font-display text-2xl tracking-luxe font-medium transition-colors text-foreground`}
+              className="font-display text-2xl tracking-luxe font-medium transition-colors text-foreground"
             >
               LIORZA
             </span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-10" data-testid="nav-desktop">
-            {[
-              { href: "/collection?gender=women", label: "Women" },
-              { href: "/collection?gender=men", label: "Men" },
-              { href: "/collection", label: "Collection" },
-              { href: "/about", label: "About" },
-            ].map((link) => (
+            {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 <span
                   className={`text-sm tracking-wide font-light transition-colors cursor-pointer ${
@@ -68,6 +86,43 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <div className="relative" ref={langRef}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setLangMenuOpen(!langMenuOpen)}
+                className="gap-1 px-2 text-xs"
+                data-testid="button-language"
+                aria-label="Change language"
+              >
+                <Globe className="w-3.5 h-3.5" />
+                <span>{langLabels[lang]}</span>
+              </Button>
+              <AnimatePresence>
+                {langMenuOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    className="absolute top-full end-0 mt-1 bg-background border border-border shadow-lg min-w-[100px] z-50"
+                  >
+                    {(["en", "fr", "ar"] as Lang[]).map((l) => (
+                      <button
+                        key={l}
+                        onClick={() => { setLang(l); setLangMenuOpen(false); }}
+                        className={`block w-full text-left px-4 py-2.5 text-sm transition-colors ${
+                          lang === l ? "bg-muted font-medium" : "hover:bg-muted/50"
+                        }`}
+                        data-testid={`button-lang-${l}`}
+                      >
+                        {l === "en" ? "English" : l === "fr" ? "Français" : "العربية"}
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
             {user && (
               <Link href="/cart">
                 <Button
@@ -124,7 +179,7 @@ export function Header() {
                   className="text-sm font-light tracking-wide"
                   data-testid="button-login"
                 >
-                  Sign In
+                  {t("nav", "signIn")}
                 </Button>
               </Link>
             )}
@@ -151,12 +206,7 @@ export function Header() {
             className="md:hidden bg-background border-t border-border"
           >
             <div className="px-6 py-6 space-y-4">
-              {[
-                { href: "/collection?gender=women", label: "Women" },
-                { href: "/collection?gender=men", label: "Men" },
-                { href: "/collection", label: "Collection" },
-                { href: "/about", label: "About" },
-              ].map((link) => (
+              {navLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
                   <span
                     className="block text-lg font-light tracking-wide cursor-pointer"
@@ -171,13 +221,13 @@ export function Header() {
                 <>
                   <Link href="/account">
                     <span className="block text-lg font-light tracking-wide cursor-pointer" onClick={() => setMenuOpen(false)}>
-                      Account
+                      {t("nav", "account")}
                     </span>
                   </Link>
                   {user.role === "admin" && (
                     <Link href="/admin">
                       <span className="block text-lg font-light tracking-wide cursor-pointer" onClick={() => setMenuOpen(false)}>
-                        Dashboard
+                        {t("nav", "dashboard")}
                       </span>
                     </Link>
                   )}
@@ -186,13 +236,13 @@ export function Header() {
                     onClick={() => { logout(); setMenuOpen(false); }}
                     data-testid="mobile-button-logout"
                   >
-                    Sign Out
+                    {t("nav", "signOut")}
                   </button>
                 </>
               ) : (
                 <Link href="/login">
                   <span className="block text-lg font-light tracking-wide cursor-pointer" onClick={() => setMenuOpen(false)}>
-                    Sign In
+                    {t("nav", "signIn")}
                   </span>
                 </Link>
               )}

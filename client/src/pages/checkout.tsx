@@ -10,10 +10,12 @@ import { useLocation, Link } from "wouter";
 import { useState } from "react";
 import { CheckCircle } from "lucide-react";
 import type { Product, CartItem } from "@shared/schema";
+import { useI18n } from "@/lib/i18n";
 
 type CartItemWithProduct = CartItem & { product: Product };
 
 export default function Checkout() {
+  const { t } = useI18n();
   const { user, loading } = useAuth();
   const { toast } = useToast();
   const [, navigate] = useLocation();
@@ -61,7 +63,7 @@ export default function Checkout() {
       queryClient.invalidateQueries({ queryKey: ["/api/orders"] });
     },
     onError: (err: Error) => {
-      toast({ title: "Order failed", description: err.message, variant: "destructive" });
+      toast({ title: t("checkout", "orderFailed"), description: err.message, variant: "destructive" });
     },
   });
 
@@ -86,17 +88,13 @@ export default function Checkout() {
           className="text-center max-w-md"
         >
           <CheckCircle className="w-16 h-16 mx-auto text-foreground mb-6" />
-          <h1 className="font-display text-4xl mb-4" data-testid="text-order-success">Order Confirmed</h1>
-          <p className="text-muted-foreground font-light mb-2">
-            Thank you for your order. Your order number is
-          </p>
-          <p className="text-lg font-display mb-8" data-testid="text-order-id">#{orderId}</p>
-          <p className="text-sm text-muted-foreground font-light mb-8">
-            We will process your order shortly. Payment will be collected upon delivery.
-          </p>
+          <h1 className="font-display text-4xl mb-4" data-testid="text-order-success">{t("common", "orderConfirmed")}</h1>
+          <p className="text-muted-foreground font-light mb-2">{t("common", "thankYou")}</p>
+          <p className="text-lg font-display mb-4" data-testid="text-order-id">#{orderId}</p>
+          <p className="text-sm text-muted-foreground font-light mb-8">{t("common", "processOrder")}</p>
           <Link href="/collection">
             <Button variant="outline" className="rounded-none tracking-wider" data-testid="button-continue-after-order">
-              Continue Shopping
+              {t("common", "continueShopping")}
             </Button>
           </Link>
         </motion.div>
@@ -108,16 +106,16 @@ export default function Checkout() {
     <div className="min-h-screen pt-28 pb-20">
       <div className="max-w-5xl mx-auto px-6 lg:px-12">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center mb-16">
-          <h1 className="font-display text-5xl" data-testid="text-checkout-title">Checkout</h1>
+          <h1 className="font-display text-5xl" data-testid="text-checkout-title">{t("checkout", "title")}</h1>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
           <div className="lg:col-span-2 space-y-8">
             <div>
-              <h3 className="font-display text-xl mb-6">Shipping Information</h3>
+              <h3 className="font-display text-xl mb-6">{t("checkout", "shippingDetails")}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">Full Name</Label>
+                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("checkout", "fullName")}</Label>
                   <Input
                     value={form.fullName}
                     onChange={(e) => setForm({ ...form, fullName: e.target.value })}
@@ -126,7 +124,7 @@ export default function Checkout() {
                   />
                 </div>
                 <div>
-                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">Email</Label>
+                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("checkout", "email")}</Label>
                   <Input
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -135,7 +133,7 @@ export default function Checkout() {
                   />
                 </div>
                 <div>
-                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">Phone</Label>
+                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("common", "phone")}</Label>
                   <Input
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -144,7 +142,7 @@ export default function Checkout() {
                   />
                 </div>
                 <div>
-                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">Country</Label>
+                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("checkout", "country")}</Label>
                   <Input
                     value={form.country}
                     onChange={(e) => setForm({ ...form, country: e.target.value })}
@@ -153,7 +151,7 @@ export default function Checkout() {
                   />
                 </div>
                 <div className="md:col-span-2">
-                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">Address</Label>
+                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("checkout", "address")}</Label>
                   <Input
                     value={form.address}
                     onChange={(e) => setForm({ ...form, address: e.target.value })}
@@ -162,7 +160,7 @@ export default function Checkout() {
                   />
                 </div>
                 <div>
-                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">City</Label>
+                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("checkout", "city")}</Label>
                   <Input
                     value={form.city}
                     onChange={(e) => setForm({ ...form, city: e.target.value })}
@@ -171,7 +169,7 @@ export default function Checkout() {
                   />
                 </div>
                 <div>
-                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">ZIP/Postal Code</Label>
+                  <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("common", "zip")}</Label>
                   <Input
                     value={form.zip}
                     onChange={(e) => setForm({ ...form, zip: e.target.value })}
@@ -183,16 +181,16 @@ export default function Checkout() {
             </div>
 
             <div>
-              <h3 className="font-display text-xl mb-6">Payment Method</h3>
+              <h3 className="font-display text-xl mb-6">{t("checkout", "paymentMethod")}</h3>
               <div className="border border-border p-6">
                 <div className="flex items-center gap-3">
                   <div className="w-4 h-4 rounded-full border-2 border-foreground flex items-center justify-center">
                     <div className="w-2 h-2 rounded-full bg-foreground" />
                   </div>
-                  <span className="text-sm">Cash on Delivery</span>
+                  <span className="text-sm">{t("checkout", "cashOnDelivery")}</span>
                 </div>
-                <p className="text-xs text-muted-foreground font-light mt-2 ml-7">
-                  Pay when your order arrives at your doorstep.
+                <p className="text-xs text-muted-foreground font-light mt-2 ms-7">
+                  {t("common", "payOnDelivery")}
                 </p>
               </div>
             </div>
@@ -200,7 +198,7 @@ export default function Checkout() {
 
           <div className="lg:col-span-1">
             <div className="sticky top-28 space-y-6">
-              <h3 className="font-display text-xl">Order Summary</h3>
+              <h3 className="font-display text-xl">{t("cart", "orderSummary")}</h3>
               <div className="space-y-4">
                 {items?.map((item) => {
                   const price = parseFloat(item.product.price);
@@ -216,7 +214,7 @@ export default function Checkout() {
               </div>
               <div className="flex gap-2">
                 <Input
-                  placeholder="Discount code"
+                  placeholder={t("cart", "discountCode")}
                   value={discountCode}
                   onChange={(e) => setDiscountCode(e.target.value)}
                   className="rounded-none text-sm"
@@ -230,35 +228,35 @@ export default function Checkout() {
                       const res = await apiRequest("POST", "/api/discount/validate", { code: discountCode });
                       const data = await res.json();
                       setDiscountPercent(data.percentage);
-                      toast({ title: "Discount applied", description: `${data.percentage}% discount applied.` });
+                      toast({ title: t("cart", "discountApplied"), description: `${data.percentage}%` });
                     } catch {
-                      toast({ title: "Invalid code", variant: "destructive" });
+                      toast({ title: t("cart", "invalidCode"), variant: "destructive" });
                     }
                   }}
                   disabled={!discountCode}
                   data-testid="button-apply-checkout-discount"
                 >
-                  Apply
+                  {t("cart", "apply")}
                 </Button>
               </div>
 
               <div className="border-t border-border pt-4 space-y-3 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground font-light">Subtotal</span>
+                  <span className="text-muted-foreground font-light">{t("cart", "subtotal")}</span>
                   <span>${subtotal.toFixed(2)}</span>
                 </div>
                 {discountPercent > 0 && (
                   <div className="flex justify-between text-green-600">
-                    <span className="font-light">Discount ({discountPercent}%)</span>
+                    <span className="font-light">{t("cart", "discount")} ({discountPercent}%)</span>
                     <span>-${(subtotal * discountPercent / 100).toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground font-light">Shipping</span>
-                  <span>Complimentary</span>
+                  <span className="text-muted-foreground font-light">{t("cart", "shipping")}</span>
+                  <span>{t("cart", "complimentary")}</span>
                 </div>
                 <div className="border-t border-border pt-4 flex justify-between text-lg">
-                  <span className="font-display">Total</span>
+                  <span className="font-display">{t("cart", "total")}</span>
                   <span data-testid="text-checkout-total">${(subtotal * (1 - discountPercent / 100)).toFixed(2)}</span>
                 </div>
               </div>
@@ -269,7 +267,7 @@ export default function Checkout() {
                 className="w-full rounded-none py-6 text-sm tracking-wider uppercase"
                 data-testid="button-place-order"
               >
-                {placeOrder.isPending ? "Placing Order..." : "Place Order"}
+                {placeOrder.isPending ? t("checkout", "placingOrder") : t("checkout", "placeOrder")}
               </Button>
             </div>
           </div>

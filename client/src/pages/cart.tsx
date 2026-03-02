@@ -9,6 +9,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 import type { Product, CartItem } from "@shared/schema";
+import { useI18n } from "@/lib/i18n";
 
 type CartItemWithProduct = CartItem & { product: Product };
 
@@ -22,6 +23,7 @@ const imageMap: Record<string, string> = {
 };
 
 export default function Cart() {
+  const { t } = useI18n();
   const { user } = useAuth();
   const { toast } = useToast();
   const [, navigate] = useLocation();
@@ -54,10 +56,10 @@ export default function Cart() {
     },
     onSuccess: (data: any) => {
       setDiscount(data.percentage);
-      toast({ title: "Discount applied", description: `${data.percentage}% discount applied.` });
+      toast({ title: t("cart", "discountApplied"), description: `${data.percentage}%` });
     },
     onError: () => {
-      toast({ title: "Invalid code", description: "This discount code is not valid.", variant: "destructive" });
+      toast({ title: t("cart", "invalidCode"), variant: "destructive" });
     },
   });
 
@@ -66,10 +68,10 @@ export default function Cart() {
       <div className="min-h-screen pt-28 flex items-center justify-center">
         <div className="text-center">
           <ShoppingBag className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
-          <h1 className="font-display text-3xl mb-4">Your Bag</h1>
-          <p className="text-muted-foreground font-light mb-8">Sign in to view your bag</p>
+          <h1 className="font-display text-3xl mb-4">{t("cart", "title")}</h1>
+          <p className="text-muted-foreground font-light mb-8">{t("product", "signInToAdd")}</p>
           <Link href="/login">
-            <Button className="rounded-none tracking-wider" data-testid="button-signin-from-cart">Sign In</Button>
+            <Button className="rounded-none tracking-wider" data-testid="button-signin-from-cart">{t("nav", "signIn")}</Button>
           </Link>
         </div>
       </div>
@@ -89,7 +91,7 @@ export default function Cart() {
     <div className="min-h-screen pt-28 pb-20">
       <div className="max-w-5xl mx-auto px-6 lg:px-12">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center mb-16">
-          <h1 className="font-display text-5xl" data-testid="text-cart-title">Your Bag</h1>
+          <h1 className="font-display text-5xl" data-testid="text-cart-title">{t("cart", "title")}</h1>
         </motion.div>
 
         {isLoading ? (
@@ -99,11 +101,10 @@ export default function Cart() {
         ) : !items || items.length === 0 ? (
           <div className="text-center py-20">
             <ShoppingBag className="w-16 h-16 mx-auto text-muted-foreground/30 mb-6" />
-            <p className="font-display text-2xl text-muted-foreground mb-4">Your bag is empty</p>
-            <p className="text-sm text-muted-foreground font-light mb-8">Discover our collection of luxury fragrances</p>
+            <p className="font-display text-2xl text-muted-foreground mb-4">{t("cart", "empty")}</p>
             <Link href="/collection">
               <Button variant="outline" className="rounded-none tracking-wider" data-testid="button-continue-shopping">
-                Continue Shopping
+                {t("cart", "startShopping")}
               </Button>
             </Link>
           </div>
@@ -186,11 +187,11 @@ export default function Cart() {
 
             <div className="lg:col-span-1">
               <div className="sticky top-28 space-y-8">
-                <h3 className="font-display text-xl">Order Summary</h3>
+                <h3 className="font-display text-xl">{t("cart", "orderSummary")}</h3>
 
                 <div className="flex gap-2">
                   <Input
-                    placeholder="Discount code"
+                    placeholder={t("cart", "discountCode")}
                     value={discountCode}
                     onChange={(e) => setDiscountCode(e.target.value)}
                     className="rounded-none text-sm"
@@ -203,27 +204,27 @@ export default function Cart() {
                     disabled={!discountCode || applyDiscount.isPending}
                     data-testid="button-apply-discount"
                   >
-                    Apply
+                    {t("cart", "apply")}
                   </Button>
                 </div>
 
                 <div className="space-y-4 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground font-light">Subtotal</span>
+                    <span className="text-muted-foreground font-light">{t("cart", "subtotal")}</span>
                     <span data-testid="text-subtotal">${subtotal.toFixed(2)}</span>
                   </div>
                   {discount > 0 && (
                     <div className="flex justify-between text-green-600">
-                      <span className="font-light">Discount ({discount}%)</span>
+                      <span className="font-light">{t("cart", "discount")} ({discount}%)</span>
                       <span data-testid="text-discount">-${discountAmount.toFixed(2)}</span>
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground font-light">Shipping</span>
-                    <span>Complimentary</span>
+                    <span className="text-muted-foreground font-light">{t("cart", "shipping")}</span>
+                    <span>{t("cart", "complimentary")}</span>
                   </div>
                   <div className="border-t border-border pt-4 flex justify-between text-lg">
-                    <span className="font-display">Total</span>
+                    <span className="font-display">{t("cart", "total")}</span>
                     <span data-testid="text-total">${total.toFixed(2)}</span>
                   </div>
                 </div>
@@ -233,12 +234,12 @@ export default function Cart() {
                   className="w-full rounded-none py-6 text-sm tracking-wider uppercase"
                   data-testid="button-checkout"
                 >
-                  Proceed to Checkout
+                  {t("cart", "checkout")}
                 </Button>
 
                 <Link href="/collection">
                   <p className="text-center text-sm text-muted-foreground font-light cursor-pointer mt-4">
-                    Continue Shopping
+                    {t("cart", "startShopping")}
                   </p>
                 </Link>
               </div>

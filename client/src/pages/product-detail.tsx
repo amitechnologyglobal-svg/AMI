@@ -10,6 +10,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useState } from "react";
 import type { Product } from "@shared/schema";
 import { useLocation } from "wouter";
+import { useI18n } from "@/lib/i18n";
 
 const imageMap: Record<string, string> = {
   "noir-absolu": "/images/noir-absolu.png",
@@ -21,6 +22,7 @@ const imageMap: Record<string, string> = {
 };
 
 export default function ProductDetail() {
+  const { t } = useI18n();
   const [, params] = useRoute("/product/:slug");
   const { user } = useAuth();
   const { toast } = useToast();
@@ -37,14 +39,14 @@ export default function ProductDetail() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/cart"] });
-      toast({ title: "Added to bag", description: `${product!.name} has been added to your bag.` });
+      toast({ title: t("product", "addedToBag"), description: `${product!.name}` });
     },
     onError: (err: Error) => {
       if (err.message.includes("401")) {
         navigate("/login");
         return;
       }
-      toast({ title: "Error", description: err.message, variant: "destructive" });
+      toast({ title: t("common", "error"), description: err.message, variant: "destructive" });
     },
   });
 
@@ -136,23 +138,23 @@ export default function ProductDetail() {
 
             {(product.topNotes || product.heartNotes || product.baseNotes) && (
               <div className="mb-10 space-y-6" data-testid="fragrance-notes">
-                <p className="text-xs tracking-luxe uppercase text-muted-foreground">Fragrance Pyramid</p>
+                <p className="text-xs tracking-luxe uppercase text-muted-foreground">{t("product", "fragrancePyramid")}</p>
                 <div className="grid grid-cols-3 gap-6">
                   {product.topNotes && (
                     <div>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Top</p>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">{t("product", "topNotes")}</p>
                       <p className="text-sm font-light">{product.topNotes}</p>
                     </div>
                   )}
                   {product.heartNotes && (
                     <div>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Heart</p>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">{t("product", "heartNotes")}</p>
                       <p className="text-sm font-light">{product.heartNotes}</p>
                     </div>
                   )}
                   {product.baseNotes && (
                     <div>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Base</p>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">{t("product", "baseNotes")}</p>
                       <p className="text-sm font-light">{product.baseNotes}</p>
                     </div>
                   )}
@@ -182,8 +184,8 @@ export default function ProductDetail() {
 
                 <p className="text-sm text-muted-foreground font-light" data-testid="text-stock">
                   {product.stockQuantity > 0
-                    ? `${product.stockQuantity} in stock`
-                    : "Out of stock"}
+                    ? `${product.stockQuantity} ${t("product", "inStock").toLowerCase()}`
+                    : t("product", "outOfStock")}
                 </p>
               </div>
 
@@ -194,7 +196,7 @@ export default function ProductDetail() {
                 data-testid="button-add-to-cart"
               >
                 <ShoppingBag className="w-4 h-4 mr-3" />
-                {addToCart.isPending ? "Adding..." : "Add to Bag"}
+                {addToCart.isPending ? t("product", "adding") : t("product", "addToBag")}
               </Button>
             </div>
           </motion.div>

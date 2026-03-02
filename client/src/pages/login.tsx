@@ -6,8 +6,10 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation, Link } from "wouter";
 import { useState } from "react";
+import { useI18n } from "@/lib/i18n";
 
 export default function Login() {
+  const { t } = useI18n();
   const { login } = useAuth();
   const { toast } = useToast();
   const [, navigate] = useLocation();
@@ -21,7 +23,7 @@ export default function Login() {
       await login(form.email, form.password);
       navigate("/");
     } catch (err: any) {
-      toast({ title: "Sign in failed", description: err.message?.includes("401") ? "Invalid email or password" : err.message, variant: "destructive" });
+      toast({ title: t("auth", "signInFailed"), description: err.message, variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -36,13 +38,13 @@ export default function Login() {
       >
         <div className="text-center mb-12">
           <span className="font-display text-2xl tracking-luxe">LIORZA</span>
-          <h1 className="font-display text-3xl mt-8 mb-2" data-testid="text-login-title">Welcome Back</h1>
-          <p className="text-sm text-muted-foreground font-light">Sign in to your account</p>
+          <h1 className="font-display text-3xl mt-8 mb-2" data-testid="text-login-title">{t("auth", "welcomeBack")}</h1>
+          <p className="text-sm text-muted-foreground font-light">{t("auth", "signInDesc")}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <Label className="text-xs tracking-wider uppercase text-muted-foreground">Email</Label>
+            <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("auth", "email")}</Label>
             <Input
               type="email"
               value={form.email}
@@ -53,7 +55,7 @@ export default function Login() {
             />
           </div>
           <div>
-            <Label className="text-xs tracking-wider uppercase text-muted-foreground">Password</Label>
+            <Label className="text-xs tracking-wider uppercase text-muted-foreground">{t("auth", "password")}</Label>
             <Input
               type="password"
               value={form.password}
@@ -69,15 +71,15 @@ export default function Login() {
             className="w-full rounded-none py-6 text-sm tracking-wider uppercase"
             data-testid="button-signin"
           >
-            {loading ? "Signing in..." : "Sign In"}
+            {loading ? t("auth", "signingIn") : t("auth", "signInButton")}
           </Button>
         </form>
 
         <p className="text-center text-sm text-muted-foreground font-light mt-8">
-          Don&apos;t have an account?{" "}
+          {t("auth", "noAccount")}{" "}
           <Link href="/register">
             <span className="text-foreground cursor-pointer underline underline-offset-4" data-testid="link-register">
-              Create one
+              {t("auth", "registerNow")}
             </span>
           </Link>
         </p>
