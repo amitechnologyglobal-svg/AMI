@@ -59,15 +59,7 @@ export function Header() {
       data-testid="header"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="flex items-center justify-between h-20">
-          <Link href="/" data-testid="link-home">
-            <span
-              className="font-display text-2xl tracking-luxe font-medium transition-colors text-foreground"
-            >
-              LIORZA
-            </span>
-          </Link>
-
+        <div className="relative flex items-center justify-between h-20">
           <nav className="hidden md:flex items-center gap-10" data-testid="nav-desktop">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
@@ -84,6 +76,14 @@ export function Header() {
               </Link>
             ))}
           </nav>
+
+          <Link href="/" data-testid="link-home" className="absolute left-1/2 -translate-x-1/2">
+            <span
+              className="font-display text-2xl tracking-luxe font-medium transition-colors text-foreground"
+            >
+              LIORZA
+            </span>
+          </Link>
 
           <div className="flex items-center gap-3">
             <div className="relative" ref={langRef}>
