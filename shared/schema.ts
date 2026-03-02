@@ -43,6 +43,7 @@ export const products = pgTable("products", {
   heartNotes: text("heart_notes"),
   baseNotes: text("base_notes"),
   volume: text("volume"),
+  gender: text("gender").notNull().default("unisex"),
   createdAt: timestamp("created_at").defaultNow(),
 }, (table) => [
   index("products_slug_idx").on(table.slug),

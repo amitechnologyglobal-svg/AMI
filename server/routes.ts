@@ -65,10 +65,11 @@ export async function registerRoutes(
   });
 
   app.get("/api/products", async (req, res) => {
-    const { category, featured } = req.query;
+    const { category, featured, gender } = req.query;
     const filters: any = { active: true };
     if (category) filters.category = category as string;
     if (featured === "true") filters.featured = true;
+    if (gender) filters.gender = gender as string;
     const prods = await storage.getProducts(filters);
     return res.json(prods);
   });

@@ -28,7 +28,7 @@ export interface IStorage {
   getAllUsers(): Promise<User[]>;
   updateUser(id: number, data: Partial<User>): Promise<User | undefined>;
 
-  getProducts(filters?: { category?: string; featured?: boolean; active?: boolean }): Promise<Product[]>;
+  getProducts(filters?: { category?: string; featured?: boolean; active?: boolean; gender?: string }): Promise<Product[]>;
   getProduct(id: number): Promise<Product | undefined>;
   getProductBySlug(slug: string): Promise<Product | undefined>;
   createProduct(product: InsertProduct): Promise<Product>;
@@ -79,12 +79,13 @@ export class DatabaseStorage implements IStorage {
     return updated;
   }
 
-  async getProducts(filters?: { category?: string; featured?: boolean; active?: boolean }): Promise<Product[]> {
+  async getProducts(filters?: { category?: string; featured?: boolean; active?: boolean; gender?: string }): Promise<Product[]> {
     let query = db.select().from(products);
     const conditions = [];
     if (filters?.category) conditions.push(eq(products.category, filters.category));
     if (filters?.featured !== undefined) conditions.push(eq(products.featured, filters.featured));
     if (filters?.active !== undefined) conditions.push(eq(products.active, filters.active));
+    if (filters?.gender) conditions.push(eq(products.gender, filters.gender));
 
     if (conditions.length > 0) {
       return db.select().from(products).where(and(...conditions)).orderBy(desc(products.createdAt));

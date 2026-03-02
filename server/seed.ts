@@ -36,6 +36,7 @@ export async function seedDatabase() {
       heartNotes: "Oud, Rose Absolute",
       baseNotes: "Vetiver, Amber, Musk",
       volume: "100ml",
+      gender: "men",
     },
     {
       name: "Fleur Éternelle",
@@ -54,6 +55,7 @@ export async function seedDatabase() {
       heartNotes: "Jasmine, Lily of the Valley, Peony",
       baseNotes: "Sandalwood, White Musk, Cedarwood",
       volume: "75ml",
+      gender: "women",
     },
     {
       name: "Bois Sacré",
@@ -72,6 +74,7 @@ export async function seedDatabase() {
       heartNotes: "Sandalwood, Cedarwood, Iris",
       baseNotes: "Benzoin, Tonka Bean, Leather",
       volume: "100ml",
+      gender: "men",
     },
     {
       name: "Soleil d'Or",
@@ -90,6 +93,7 @@ export async function seedDatabase() {
       heartNotes: "Orange Blossom, Honey, Ylang Ylang",
       baseNotes: "Amber, Vanilla, White Cedar",
       volume: "100ml",
+      gender: "unisex",
     },
     {
       name: "Velours Rouge",
@@ -108,6 +112,7 @@ export async function seedDatabase() {
       heartNotes: "Bulgarian Rose, Peony, Violet",
       baseNotes: "Dark Chocolate, Patchouli, Vanilla",
       volume: "50ml",
+      gender: "women",
     },
     {
       name: "Aether",
@@ -126,6 +131,7 @@ export async function seedDatabase() {
       heartNotes: "White Tea, Lotus, Lily",
       baseNotes: "Clean Musk, Ambrette, Driftwood",
       volume: "100ml",
+      gender: "unisex",
     },
   ];
 
