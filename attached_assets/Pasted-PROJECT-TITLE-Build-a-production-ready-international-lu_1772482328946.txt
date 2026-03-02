@@ -1,0 +1,452 @@
+PROJECT TITLE
+
+Build a production-ready international luxury perfume e-commerce platform named LIORZA with high-performance 3D experience, full admin dashboard, authentication system, and global scalability using Replit PostgreSQL.
+
+TECH STACK (MANDATORY)
+
+Frontend:
+
+Next.js 14 (App Router)
+
+TypeScript
+
+TailwindCSS
+
+React Three Fiber (Three.js)
+
+Drei
+
+GSAP
+
+Framer Motion
+
+React Hook Form
+
+Zod validation
+
+Backend:
+
+Node.js (Next.js API routes)
+
+Replit PostgreSQL
+
+Prisma ORM
+
+JWT authentication
+
+Bcrypt for password hashing
+
+Payments:
+
+Stripe (card payments)
+
+Cash on Delivery option
+
+Email:
+
+Resend (transactional + marketing emails)
+
+Hosting:
+
+Replit deployment
+
+Optimized asset delivery
+
+CDN-ready structure
+
+DATABASE ARCHITECTURE (PostgreSQL via Prisma)
+
+Design full relational schema.
+
+USERS
+
+id (UUID)
+
+full_name
+
+email (unique)
+
+password_hash
+
+role (customer/admin)
+
+phone
+
+email_verified (boolean)
+
+created_at
+
+PRODUCTS
+
+id
+
+name
+
+slug (unique)
+
+description
+
+price
+
+discount_percentage
+
+stock_quantity
+
+main_image
+
+model_3d_url
+
+category
+
+featured (boolean)
+
+active (boolean)
+
+seo_title
+
+seo_description
+
+created_at
+
+ORDERS
+
+id
+
+user_id (FK)
+
+status (pending, paid, preparing, shipped, delivered, cancelled)
+
+payment_method
+
+payment_status
+
+total_amount
+
+shipping_address (JSON)
+
+tracking_number
+
+created_at
+
+ORDER_ITEMS
+
+id
+
+order_id (FK)
+
+product_id (FK)
+
+quantity
+
+price_snapshot
+
+CART_ITEMS
+
+id
+
+user_id
+
+product_id
+
+quantity
+
+LOYALTY_POINTS
+
+user_id (FK)
+
+points_balance
+
+updated_at
+
+DISCOUNT_CODES
+
+id
+
+code
+
+percentage
+
+active
+
+expires_at
+
+BLOG_POSTS
+
+id
+
+title
+
+slug
+
+content
+
+cover_image
+
+seo_title
+
+seo_description
+
+published_at
+
+ABANDONED_CARTS
+
+id
+
+user_id
+
+triggered_at
+
+email_sent
+
+Implement proper foreign keys and indexes.
+
+AUTHENTICATION SYSTEM (Custom)
+
+Implement:
+
+Email/password signup
+
+Password hashing with bcrypt
+
+JWT-based session handling
+
+Secure HTTP-only cookies
+
+Email verification via token
+
+Password reset system
+
+Role-based middleware (admin/customer)
+
+Protect:
+
+/admin routes
+
+Sensitive API endpoints
+
+3D EXPERIENCE (Optimized)
+
+Homepage:
+
+Floating 3D perfume bottle (GLB)
+
+Subtle animation
+
+Lazy-loaded
+
+Draco compressed
+
+Product Page:
+
+360° interactive viewer
+
+Fragrance pyramid animation overlay
+
+Performance rules:
+
+Model under 2MB
+
+Lazy loading
+
+Dynamic import
+
+Static generation for product pages
+
+Target Lighthouse score: 90+
+
+SHOPPING SYSTEM
+
+Cart:
+
+Persistent cart
+
+Quantity management
+
+Discount code support
+
+Loyalty redemption
+
+Tax + shipping calculation
+
+Checkout:
+
+Stripe integration
+
+COD option
+
+Order confirmation
+
+Email confirmation
+
+Reduce stock after payment
+
+Stripe webhook:
+
+Verify payment
+
+Update order status
+
+Prevent double processing
+
+EMAIL AUTOMATION
+
+Using Resend:
+
+Auto-send:
+
+Welcome email
+
+Order confirmation
+
+Shipping notification
+
+Delivery confirmation
+
+Abandoned cart email (1 hour delay)
+
+Promotional campaign
+
+Restock notification
+
+Luxury minimal email design.
+
+ADMIN DASHBOARD (/admin)
+
+Fully protected via middleware.
+
+Include:
+
+Overview
+
+Revenue analytics
+
+Monthly chart
+
+Orders by status
+
+Customer growth
+
+Country breakdown
+
+Orders
+
+View/filter orders
+
+Update status
+
+Add tracking
+
+Export CSV
+
+Generate PDF invoice
+
+Products
+
+CRUD management
+
+Upload 3D model URL
+
+Manage stock
+
+Toggle featured
+
+Customers
+
+View customers
+
+Assign VIP
+
+Adjust loyalty
+
+Marketing
+
+Create discount codes
+
+Send bulk emails
+
+View abandoned carts
+
+INTERNATIONAL FEATURES
+
+Multi-language (EN/AR)
+
+RTL support
+
+Multi-currency
+
+VAT calculation
+
+Global shipping estimator
+
+DESIGN REQUIREMENTS
+
+Luxury minimal style:
+
+ZARA-inspired typography
+
+Serif headline font (Bodoni Moda or Playfair)
+
+Inter body font
+
+Large letter spacing for “LIORZA”
+
+Black / white / beige palette
+
+Massive whitespace
+
+Smooth transitions
+
+No clutter.
+No aggressive banners.
+
+SECURITY
+
+JWT expiration
+
+Input validation via Zod
+
+Rate limiting
+
+Admin-only APIs
+
+SQL injection prevention via Prisma
+
+Environment variables for secrets
+
+FILE STRUCTURE
+
+/app
+/components
+/components/3d
+/admin
+/lib
+/prisma
+/hooks
+/utils
+/services
+/middleware
+/emails
+/api
+
+FINAL REQUIREMENTS
+
+The project must include:
+
+Prisma schema file
+
+Database migration instructions
+
+Stripe webhook route
+
+Email template files
+
+Environment variable guide
+
+Production-ready code
+
+Setup instructions for Replit deployment
+
+No placeholder code.
+No demo shortcuts.
+
+Build as scalable luxury international platform.
