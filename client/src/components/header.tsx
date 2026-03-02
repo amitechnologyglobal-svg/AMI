@@ -31,9 +31,7 @@ export function Header() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-background/95 backdrop-blur-md border-b border-border/50"
-          : isHome
-          ? "bg-transparent"
-          : "bg-background border-b border-border/50"
+          : "bg-white/70 backdrop-blur-sm"
       }`}
       data-testid="header"
     >
@@ -41,9 +39,7 @@ export function Header() {
         <div className="flex items-center justify-between h-20">
           <Link href="/" data-testid="link-home">
             <span
-              className={`font-display text-2xl tracking-luxe font-medium transition-colors ${
-                scrolled || !isHome ? "text-foreground" : "text-white"
-              }`}
+              className={`font-display text-2xl tracking-luxe font-medium transition-colors text-foreground`}
             >
               LIORZA
             </span>
@@ -51,16 +47,17 @@ export function Header() {
 
           <nav className="hidden md:flex items-center gap-10" data-testid="nav-desktop">
             {[
-              { href: "/", label: "Home" },
+              { href: "/collection?gender=women", label: "Women" },
+              { href: "/collection?gender=men", label: "Men" },
               { href: "/collection", label: "Collection" },
               { href: "/about", label: "About" },
             ].map((link) => (
               <Link key={link.href} href={link.href}>
                 <span
                   className={`text-sm tracking-wide font-light transition-colors cursor-pointer ${
-                    location === link.href
-                      ? scrolled || !isHome ? "text-foreground" : "text-white"
-                      : scrolled || !isHome ? "text-muted-foreground" : "text-white/70"
+                    location === link.href || (link.href !== "/" && location.startsWith(link.href))
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                   data-testid={`link-${link.label.toLowerCase()}`}
                 >
@@ -76,7 +73,7 @@ export function Header() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className={`relative ${!scrolled && isHome ? "text-white" : ""}`}
+                  className="relative"
                   data-testid="button-cart"
                 >
                   <ShoppingBag className="w-5 h-5" />
@@ -96,7 +93,6 @@ export function Header() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className={!scrolled && isHome ? "text-white" : ""}
                       data-testid="button-admin"
                     >
                       <LayoutDashboard className="w-5 h-5" />
@@ -107,7 +103,6 @@ export function Header() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className={!scrolled && isHome ? "text-white" : ""}
                     data-testid="button-account"
                   >
                     <User className="w-5 h-5" />
@@ -117,7 +112,6 @@ export function Header() {
                   variant="ghost"
                   size="icon"
                   onClick={() => logout()}
-                  className={!scrolled && isHome ? "text-white" : ""}
                   data-testid="button-logout"
                 >
                   <LogOut className="w-5 h-5" />
@@ -127,7 +121,7 @@ export function Header() {
               <Link href="/login">
                 <Button
                   variant="ghost"
-                  className={`text-sm font-light tracking-wide ${!scrolled && isHome ? "text-white" : ""}`}
+                  className="text-sm font-light tracking-wide"
                   data-testid="button-login"
                 >
                   Sign In
@@ -138,7 +132,7 @@ export function Header() {
             <Button
               variant="ghost"
               size="icon"
-              className={`md:hidden ${!scrolled && isHome ? "text-white" : ""}`}
+              className="md:hidden"
               onClick={() => setMenuOpen(!menuOpen)}
               data-testid="button-menu-toggle"
             >
@@ -158,7 +152,8 @@ export function Header() {
           >
             <div className="px-6 py-6 space-y-4">
               {[
-                { href: "/", label: "Home" },
+                { href: "/collection?gender=women", label: "Women" },
+                { href: "/collection?gender=men", label: "Men" },
                 { href: "/collection", label: "Collection" },
                 { href: "/about", label: "About" },
               ].map((link) => (

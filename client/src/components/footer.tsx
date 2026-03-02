@@ -47,7 +47,7 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="text-sm text-background/60 font-light">contact@liorza.com</li>
               <li className="text-sm text-background/60 font-light">+1 (800) LIORZA</li>
-              <li className="text-sm text-background/60 font-light">Paris | Dubai | Tokyo</li>
+              <li className="text-sm text-background/60 font-light">Paris | Beirut | Muscat</li>
             </ul>
           </div>
         </div>
