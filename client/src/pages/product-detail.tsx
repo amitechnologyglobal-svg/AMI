@@ -96,7 +96,7 @@ export default function ProductDetail() {
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
-                  <span className="font-display text-9xl text-muted-foreground/10 italic">
+                  <span className="font-display text-9xl text-muted-foreground/10">
                     {product.name.charAt(0)}
                   </span>
                 </div>

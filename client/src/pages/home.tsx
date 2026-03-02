@@ -61,8 +61,8 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.4 }}
-            className="font-display text-7xl md:text-8xl lg:text-[10rem] text-black/85 tracking-luxe font-normal leading-[0.85] mb-8"
-            style={{ textShadow: "0 2px 40px rgba(255,255,255,0.5)" }}
+            className="font-display text-8xl md:text-9xl lg:text-[12rem] text-black/90 tracking-luxe font-semibold leading-[0.85] mb-8"
+            style={{ textShadow: "0 4px 60px rgba(255,255,255,0.6)" }}
           >
             LIORZA
           </motion.h1>
@@ -134,7 +134,7 @@ export default function Home() {
               <h2 className="font-display text-5xl md:text-6xl lg:text-7xl mb-8 leading-[1.05]">
                 {t("women", "title1")}
                 <br />
-                <span className="italic">{t("women", "title2")}</span>
+                <span className="font-medium">{t("women", "title2")}</span>
               </h2>
               <p className="text-muted-foreground font-light leading-relaxed max-w-md mb-10">
                 {t("women", "desc")}
@@ -216,7 +216,7 @@ export default function Home() {
               <h2 className="font-display text-5xl md:text-6xl lg:text-7xl mb-8 leading-[1.05]">
                 {t("men", "title1")}
                 <br />
-                <span className="italic">{t("men", "title2")}</span>
+                <span className="font-medium">{t("men", "title2")}</span>
               </h2>
               <p className="text-white/50 font-light leading-relaxed max-w-md mb-10">
                 {t("men", "desc")}
@@ -244,7 +244,7 @@ export default function Home() {
               <span className="text-[10px] tracking-[0.4em] uppercase text-[#c9a96e]">{t("categories", "label")}</span>
             </motion.div>
             <motion.h2 custom={1} variants={fadeUp} className="font-display text-4xl md:text-6xl mt-4">
-              {t("categories", "title")} <span className="italic">{t("categories", "titleAccent")}</span>
+              {t("categories", "title")} <span className="font-medium">{t("categories", "titleAccent")}</span>
             </motion.h2>
           </motion.div>
 
@@ -302,7 +302,7 @@ export default function Home() {
               <h2 className="font-display text-4xl md:text-5xl lg:text-6xl mb-8 leading-[1.1]">
                 {t("philosophy", "title1")}
                 <br />
-                <span className="italic">{t("philosophy", "title2")}</span>
+                <span className="font-medium">{t("philosophy", "title2")}</span>
               </h2>
               <div className="space-y-6 text-muted-foreground font-light leading-relaxed">
                 <p>{t("philosophy", "p1")}</p>
@@ -339,7 +339,7 @@ export default function Home() {
               <span className="text-[10px] tracking-[0.4em] uppercase text-[#c9a96e]">{t("ateliersSection", "label")}</span>
             </motion.div>
             <motion.h2 custom={1} variants={fadeUp} className="font-display text-4xl md:text-6xl mt-4">
-              {t("ateliersSection", "title")} <span className="italic">{t("ateliersSection", "titleAccent")}</span>
+              {t("ateliersSection", "title")} <span className="font-medium">{t("ateliersSection", "titleAccent")}</span>
             </motion.h2>
           </motion.div>
 
@@ -396,7 +396,7 @@ export default function Home() {
             viewport={{ once: true }}
           >
             <motion.h2 custom={0} variants={fadeUp} className="font-display text-4xl md:text-5xl lg:text-6xl mb-6">
-              {t("cta", "title")} <span className="italic">{t("cta", "titleAccent")}</span>
+              {t("cta", "title")} <span className="font-medium">{t("cta", "titleAccent")}</span>
             </motion.h2>
             <motion.p custom={1} variants={fadeUp} className="text-muted-foreground font-light max-w-md mx-auto mb-12">
               {t("cta", "desc")}

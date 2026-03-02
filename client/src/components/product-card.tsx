@@ -36,7 +36,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center">
-                <span className="font-display text-4xl text-muted-foreground/20 italic">
+                <span className="font-display text-4xl text-muted-foreground/20">
                   {product.name.charAt(0)}
                 </span>
               </div>

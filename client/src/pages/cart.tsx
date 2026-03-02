@@ -133,7 +133,7 @@ export default function Cart() {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <span className="font-display text-3xl text-muted-foreground/10 italic">
+                          <span className="font-display text-3xl text-muted-foreground/10">
                             {item.product.name.charAt(0)}
                           </span>
                         </div>
