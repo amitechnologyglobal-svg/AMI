@@ -2,10 +2,20 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import type { Product } from "@shared/schema";
 
+const imageMap: Record<string, string> = {
+  "noir-absolu": "/images/noir-absolu.png",
+  "fleur-eternelle": "/images/fleur-eternelle.png",
+  "bois-sacre": "/images/bois-sacre.png",
+  "soleil-dor": "/images/soleil-dor.png",
+  "velours-rouge": "/images/velours-rouge.png",
+  "aether": "/images/aether.png",
+};
+
 export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const price = parseFloat(product.price);
   const discount = product.discountPercentage || 0;
   const finalPrice = price * (1 - discount / 100);
+  const imgSrc = imageMap[product.slug] || product.mainImage;
 
   return (
     <motion.div
@@ -16,15 +26,22 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
     >
       <Link href={`/product/${product.slug}`}>
         <div className="group cursor-pointer">
-          <div className="aspect-[3/4] bg-muted/30 relative overflow-hidden mb-6">
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/5" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center">
+          <div className="aspect-[3/4] bg-muted/20 relative overflow-hidden mb-6">
+            {imgSrc ? (
+              <img
+                src={imgSrc}
+                alt={product.name}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center">
                 <span className="font-display text-4xl text-muted-foreground/20 italic">
                   {product.name.charAt(0)}
                 </span>
               </div>
-            </div>
+            )}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/10" />
             {discount > 0 && (
               <div className="absolute top-4 left-4">
                 <span className="text-xs tracking-wider uppercase bg-foreground text-background px-3 py-1.5" data-testid={`badge-discount-${product.id}`}>

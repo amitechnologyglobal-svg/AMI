@@ -19,8 +19,15 @@ export default function About() {
           transition={{ delay: 0.3 }}
           className="space-y-12"
         >
-          <div className="aspect-[2/1] bg-muted/30 flex items-center justify-center mb-16">
-            <span className="font-display text-8xl text-muted-foreground/10 italic tracking-luxe">LIORZA</span>
+          <div className="aspect-[2/1] relative overflow-hidden mb-16">
+            <img
+              src="/images/hero-bg.png"
+              alt="The House of LIORZA"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+              <span className="font-display text-6xl md:text-8xl text-white/90 tracking-luxe">LIORZA</span>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16">

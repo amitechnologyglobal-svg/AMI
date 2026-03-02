@@ -11,6 +11,15 @@ import { useState } from "react";
 import type { Product } from "@shared/schema";
 import { useLocation } from "wouter";
 
+const imageMap: Record<string, string> = {
+  "noir-absolu": "/images/noir-absolu.png",
+  "fleur-eternelle": "/images/fleur-eternelle.png",
+  "bois-sacre": "/images/bois-sacre.png",
+  "soleil-dor": "/images/soleil-dor.png",
+  "velours-rouge": "/images/velours-rouge.png",
+  "aether": "/images/aether.png",
+};
+
 export default function ProductDetail() {
   const [, params] = useRoute("/product/:slug");
   const { user } = useAuth();
@@ -76,10 +85,20 @@ export default function ProductDetail() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="aspect-[3/4] bg-muted/30 flex items-center justify-center sticky top-28">
-              <span className="font-display text-9xl text-muted-foreground/10 italic">
-                {product.name.charAt(0)}
-              </span>
+            <div className="aspect-[3/4] bg-muted/20 sticky top-28 overflow-hidden">
+              {(imageMap[product.slug] || product.mainImage) ? (
+                <img
+                  src={imageMap[product.slug] || product.mainImage || ""}
+                  alt={product.name}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <span className="font-display text-9xl text-muted-foreground/10 italic">
+                    {product.name.charAt(0)}
+                  </span>
+                </div>
+              )}
             </div>
           </motion.div>
 

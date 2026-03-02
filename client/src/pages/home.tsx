@@ -13,9 +13,13 @@ export default function Home() {
 
   return (
     <div>
-      <section className="relative h-screen flex items-center justify-center overflow-hidden bg-[#1a1a1a]" data-testid="hero-section">
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(180,160,130,0.08),transparent_70%)]" />
+      <section className="relative h-screen flex items-center justify-center overflow-hidden" data-testid="hero-section">
+        <img
+          src="/images/hero-bg.png"
+          alt="LIORZA Luxury Fragrances"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/70" />
 
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -137,11 +141,13 @@ export default function Home() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="aspect-square bg-muted/50 flex items-center justify-center"
+              className="aspect-square overflow-hidden"
             >
-              <div className="text-center">
-                <span className="font-display text-7xl text-muted-foreground/10 italic">L</span>
-              </div>
+              <img
+                src="/images/noir-absolu.png"
+                alt="LIORZA Craftsmanship"
+                className="w-full h-full object-cover"
+              />
             </motion.div>
           </div>
         </div>

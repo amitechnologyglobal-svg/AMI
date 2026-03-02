@@ -12,6 +12,15 @@ import type { Product, CartItem } from "@shared/schema";
 
 type CartItemWithProduct = CartItem & { product: Product };
 
+const imageMap: Record<string, string> = {
+  "noir-absolu": "/images/noir-absolu.png",
+  "fleur-eternelle": "/images/fleur-eternelle.png",
+  "bois-sacre": "/images/bois-sacre.png",
+  "soleil-dor": "/images/soleil-dor.png",
+  "velours-rouge": "/images/velours-rouge.png",
+  "aether": "/images/aether.png",
+};
+
 export default function Cart() {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -114,10 +123,20 @@ export default function Cart() {
                     className="flex gap-6 py-8 border-b border-border"
                     data-testid={`cart-item-${item.id}`}
                   >
-                    <div className="w-24 h-32 bg-muted/30 flex-shrink-0 flex items-center justify-center">
-                      <span className="font-display text-3xl text-muted-foreground/10 italic">
-                        {item.product.name.charAt(0)}
-                      </span>
+                    <div className="w-24 h-32 bg-muted/20 flex-shrink-0 overflow-hidden">
+                      {(imageMap[item.product.slug] || item.product.mainImage) ? (
+                        <img
+                          src={imageMap[item.product.slug] || item.product.mainImage || ""}
+                          alt={item.product.name}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <span className="font-display text-3xl text-muted-foreground/10 italic">
+                            {item.product.name.charAt(0)}
+                          </span>
+                        </div>
+                      )}
                     </div>
                     <div className="flex-1 flex flex-col justify-between">
                       <div>
