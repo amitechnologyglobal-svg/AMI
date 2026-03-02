@@ -86,6 +86,11 @@ export default {
         sans: ["var(--font-sans)"],
         serif: ["var(--font-serif)"],
         mono: ["var(--font-mono)"],
+        display: ["var(--font-display)"],
+      },
+      letterSpacing: {
+        luxe: "0.25em",
+        wide: "0.15em",
       },
       keyframes: {
         "accordion-down": {
