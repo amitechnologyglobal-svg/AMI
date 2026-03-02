@@ -61,8 +61,8 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.4 }}
-            className="font-display text-8xl md:text-9xl lg:text-[12rem] text-black/90 tracking-luxe font-semibold leading-[0.85] mb-8"
-            style={{ textShadow: "0 4px 60px rgba(255,255,255,0.6)" }}
+            className="font-display text-8xl md:text-9xl lg:text-[11rem] text-black/85 tracking-luxe font-light leading-[0.85] mb-8"
+            style={{ textShadow: "0 2px 40px rgba(255,255,255,0.5)" }}
           >
             LIORZA
           </motion.h1>
